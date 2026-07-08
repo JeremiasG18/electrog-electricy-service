@@ -39,10 +39,14 @@ import { Icon } from "astro-icon/components";
 <script>
     import emailjs from '@emailjs/browser';
 
+    const PUBLIC_EMAILJS_PUBLIC_KEY = (import.meta as any).env.PUBLIC_EMAILJS_PUBLIC_KEY;
+    const PUBLIC_EMAILJS_SERVICE_ID = (import.meta as any).env.PUBLIC_EMAILJS_SERVICE_ID;
+    const PUBLIC_EMAILJS_TEMPLATE_ID = (import.meta as any).env.PUBLIC_EMAILJS_TEMPLATE_ID;
+
     const contactForm = document.getElementById('contact-form');
 
     emailjs.init({
-        publicKey: '2g4fDvaP0Jxa6brqI'
+        publicKey: PUBLIC_EMAILJS_PUBLIC_KEY
     });
 
     contactForm?.addEventListener('submit', (e) => {
@@ -63,12 +67,12 @@ import { Icon } from "astro-icon/components";
             return;
         }
         
-        emailjs.sendForm('service_i8tqz9y', 'template_vm9c1cg', form)
+        emailjs.sendForm(PUBLIC_EMAILJS_SERVICE_ID, PUBLIC_EMAILJS_TEMPLATE_ID, form)
         .then(() => {
             alert('Gracias por contactarnos!, en menos de 2 horas te responderemos.');
             form.reset();
             submitBtn.disabled = false;
-        }, (error) => {
+        }, (error : any) => {
             console.log('Failed...', error);
             alert('Hubo un error al enviar tu consulta. Por favor intentá de nuevo o contactanos por WhatsApp.');
             submitBtn.disabled = false;
