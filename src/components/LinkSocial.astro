@@ -1,8 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
-const { icon } = Astro.props;
+const { icon, href } = Astro.props;
 ---
 
-<a href="#" class="text-neutral-300 hover:text-amber-300">
+<a href={href} class="text-neutral-300 hover:text-amber-300">
     <Icon name={ icon } class="w-7 h-7" />
 </a>

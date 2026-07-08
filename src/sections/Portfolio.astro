@@ -4,11 +4,6 @@ import Subtitle from "../components/Subtitle.astro";
 import WorkCard from "../components/WorkCard.astro";
 import projects from '../data/projects.json';
 
-// const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif,webp}');
-
-// console.log(images);
-
-
 // Cambiá esta línea
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif,webp}', { eager: true });
 ---
