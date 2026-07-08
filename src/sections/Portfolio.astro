@@ -4,7 +4,13 @@ import Subtitle from "../components/Subtitle.astro";
 import WorkCard from "../components/WorkCard.astro";
 import projects from '../data/projects.json';
 
-const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif,webp}');
+// const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif,webp}');
+
+// console.log(images);
+
+
+// Cambiá esta línea
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif,webp}', { eager: true });
 ---
 
 <section class="bg-neutral-800 px-3 xs:px-10 py-15 flex flex-col items-center" id="portfolio">
@@ -20,9 +26,9 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg
         </ul>
         <section class="flex flex-wrap gap-3 justify-center">
             { projects.map((project) => {
-                const imageMetadataFn = images[project.image_url];
+                const imageModule = images[project.image_url];
                 // 3. Si no encuentra la ruta exacta, tiramos un error controlado para saber cuál falla
-                if (!imageMetadataFn) {
+                if (!imageModule) {
                     throw new Error(`¡Error! No se encontró la imagen en la ruta: "${project.image_url}". Revisá tu JSON.`);
                 }
                 return (
@@ -30,9 +36,8 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg
                         class={project.category_color} 
                         category={project.category}
                         type={project.category_text}
-                        image={project.image_url} 
-                        descriptionImg={imageMetadataFn()}
-                        title={project.title} 
+                        image={imageModule.default}
+                        title={project.title}
                         description={project.description} 
                     />
                 )
